@@ -1,0 +1,6 @@
+node_modules/
+.hallmark/
+.antislop-pixel/
+.DS_Store
+*.log
+dist/

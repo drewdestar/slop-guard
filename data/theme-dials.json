@@ -1,0 +1,411 @@
+{
+  "version": "0.1.0",
+  "derivation": {
+    "energy": "from posture: restrained 1, committed 2, full-palette 2, drenched 3",
+    "rhythm": "from genre: modern-minimal 1, editorial 2, atmospheric 2, playful 3",
+    "motion": "from posture: restrained 1, committed 2, full-palette 2, drenched 3"
+  },
+  "note": "Suggestions for the Design Read, written by slop guard. The theme Motion section governs. See docs/theme-dials.md.",
+  "themes": {
+    "almanac": {
+      "name": "Almanac",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "arcade": {
+      "name": "Arcade",
+      "genre": "playful",
+      "posture": "full-palette",
+      "energy": 2,
+      "rhythm": 3,
+      "motion": 2
+    },
+    "atelier": {
+      "name": "Atelier",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "bloom": {
+      "name": "Bloom",
+      "genre": "atmospheric",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "blueprint": {
+      "name": "Blueprint",
+      "genre": "modern-minimal",
+      "posture": "drenched",
+      "energy": 3,
+      "rhythm": 1,
+      "motion": 3
+    },
+    "broadside": {
+      "name": "Broadside",
+      "genre": "editorial",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "brutal": {
+      "name": "Brutal",
+      "genre": "editorial",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "carnival": {
+      "name": "Carnival",
+      "genre": "editorial",
+      "posture": "full-palette",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "cobalt": {
+      "name": "Cobalt",
+      "genre": "modern-minimal",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 1,
+      "motion": 1
+    },
+    "console": {
+      "name": "Console",
+      "genre": "modern-minimal",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 1,
+      "motion": 1
+    },
+    "coral": {
+      "name": "Coral",
+      "genre": "modern-minimal",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 1,
+      "motion": 1
+    },
+    "darkroom": {
+      "name": "Darkroom",
+      "genre": "atmospheric",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "dose": {
+      "name": "Dose",
+      "genre": "modern-minimal",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 1,
+      "motion": 2
+    },
+    "dusk": {
+      "name": "Dusk",
+      "genre": "modern-minimal",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 1,
+      "motion": 2
+    },
+    "editorial": {
+      "name": "Editorial",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "formwork": {
+      "name": "Formwork",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "furrow": {
+      "name": "Furrow",
+      "genre": "modern-minimal",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 1,
+      "motion": 2
+    },
+    "garden": {
+      "name": "Garden",
+      "genre": "editorial",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "grid": {
+      "name": "Grid",
+      "genre": "editorial",
+      "posture": "full-palette",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "halftone": {
+      "name": "Halftone",
+      "genre": "playful",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 3,
+      "motion": 2
+    },
+    "hedgerow": {
+      "name": "Hedgerow",
+      "genre": "editorial",
+      "posture": "drenched",
+      "energy": 3,
+      "rhythm": 2,
+      "motion": 3
+    },
+    "hum": {
+      "name": "Hum",
+      "genre": "playful",
+      "posture": "full-palette",
+      "energy": 2,
+      "rhythm": 3,
+      "motion": 2
+    },
+    "ink": {
+      "name": "Ink",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "kiln": {
+      "name": "Kiln",
+      "genre": "atmospheric",
+      "posture": "full-palette",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "loom": {
+      "name": "Loom",
+      "genre": "editorial",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "lumen": {
+      "name": "Lumen",
+      "genre": "atmospheric",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "manifesto": {
+      "name": "Manifesto",
+      "genre": "editorial",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "midnight": {
+      "name": "Midnight",
+      "genre": "atmospheric",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "newsprint": {
+      "name": "Newsprint",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "overprint": {
+      "name": "Overprint",
+      "genre": "playful",
+      "posture": "full-palette",
+      "energy": 2,
+      "rhythm": 3,
+      "motion": 2
+    },
+    "pasteup": {
+      "name": "Paste-up",
+      "genre": "playful",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 3,
+      "motion": 2
+    },
+    "piste": {
+      "name": "Piste",
+      "genre": "playful",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 3,
+      "motion": 2
+    },
+    "refract": {
+      "name": "Refract",
+      "genre": "atmospheric",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "ribbon": {
+      "name": "Ribbon",
+      "genre": "atmospheric",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "rim": {
+      "name": "Rim",
+      "genre": "modern-minimal",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 1,
+      "motion": 2
+    },
+    "riso": {
+      "name": "Riso",
+      "genre": "editorial",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "solstice": {
+      "name": "Solstice",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "specimen": {
+      "name": "Specimen",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "spore": {
+      "name": "Spore",
+      "genre": "atmospheric",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "sport": {
+      "name": "Sport",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "squeeze": {
+      "name": "Squeeze",
+      "genre": "playful",
+      "posture": "drenched",
+      "energy": 3,
+      "rhythm": 3,
+      "motion": 3
+    },
+    "sticker": {
+      "name": "Sticker",
+      "genre": "playful",
+      "posture": "full-palette",
+      "energy": 2,
+      "rhythm": 3,
+      "motion": 2
+    },
+    "studio": {
+      "name": "Studio",
+      "genre": "editorial",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 2,
+      "motion": 1
+    },
+    "terminal": {
+      "name": "Terminal",
+      "genre": "atmospheric",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "terrazzo": {
+      "name": "Terrazzo",
+      "genre": "modern-minimal",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 1,
+      "motion": 1
+    },
+    "ultraviolet": {
+      "name": "Ultraviolet",
+      "genre": "modern-minimal",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 1,
+      "motion": 2
+    },
+    "vantage": {
+      "name": "Vantage",
+      "genre": "modern-minimal",
+      "posture": "restrained",
+      "energy": 1,
+      "rhythm": 1,
+      "motion": 1
+    },
+    "vellum": {
+      "name": "Vellum",
+      "genre": "editorial",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 2,
+      "motion": 2
+    },
+    "wayfind": {
+      "name": "Wayfind",
+      "genre": "modern-minimal",
+      "posture": "committed",
+      "energy": 2,
+      "rhythm": 1,
+      "motion": 2
+    },
+    "werkstatt": {
+      "name": "Werkstatt",
+      "genre": "playful",
+      "posture": "full-palette",
+      "energy": 2,
+      "rhythm": 3,
+      "motion": 2
+    }
+  }
+}
