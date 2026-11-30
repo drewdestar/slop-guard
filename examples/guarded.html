@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allotment, a garden bed planner</title>
+<meta name="description" content="Allotment turns a sketch of your garden into a planting plan: what goes where, and when to sow it.">
+<style>
+/* Hallmark · shape: Workbench · genre: modern-minimal · theme: Coral (deal 2/3, seed 7f3a2c) · job: try · draw: 7f3a2c
+ * hero: Stage · nav: edge-aligned · footer: mast · imagery: built sample · signature: the bed plan built live in the hero
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Slop Guard · dials ENERGY 1 / RHYTHM 1 / MOTION 1 · theme dials coral: 1/1/1 · check: clean */
+:root {
+  --color-paper: oklch(97% 0.006 55); --color-paper-2: oklch(94.5% 0.007 55); --color-paper-3: oklch(91.5% 0.009 55);
+  --color-ink: oklch(21% 0.012 38); --color-ink-2: oklch(29% 0.013 40); --color-muted: oklch(47% 0.013 45);
+  --color-rule: oklch(87% 0.009 55); --color-rule-2: oklch(81% 0.011 55);
+  --color-accent: oklch(74% 0.125 30); --color-accent-ink: oklch(21% 0.012 38); --color-accent-2: oklch(54% 0.165 29); --color-focus: oklch(54% 0.17 30);
+  --color-cotton: oklch(98.8% 0.0045 80); --color-desk: oklch(94.3% 0.008 64); --color-print: oklch(23% 0.012 38);
+  --color-board: oklch(22% 0.011 40); --color-board-type: oklch(96.5% 0.006 70); --color-paid: oklch(55.5% 0.15 33);
+  --shade: 32% 0.03 50; --lit: 100% 0.005 80; --deep: 7% 0.01 40;
+  --font-display: "General Sans", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 8px; --radius-input: 6px; --radius-pill: 999px; --radius-stock: 8px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(20% 0.01 35 / 0.05);
+  --edge-stock: inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07), 0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
+  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.3); --cast-stock-lift: 12px 10px 18px -8px oklch(var(--shade) / 0.3);
+  --press-groove: inset 1px 1.5px 2px oklch(var(--shade) / 0.16), inset -1px -1px 0 oklch(var(--lit) / 0.9), 0 0 0 0.5px oklch(var(--shade) / 0.2);
+  --tracking-display: -0.03em; --display-weight: 600;
+  --space-xs: 8px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px; --space-xl: 48px; --space-2xl: 96px; --space-3xl: 120px; --space-4xl: 144px;
+  --text-xs: 12px; --text-sm: 14px; --text-md: 16px; --text-lg: 20px; --text-xl: 24px; --text-2xl: 32px; --text-3xl: 40px;
+  --text-display: clamp(48px, 6vw, 84px); --text-section: 40px; --text-title: 24px; --text-lead: 20px;
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --container: 1440px; --gutter: 64px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); text-wrap: balance; margin: 0 0 var(--space-md); }
+h1 { font-size: var(--text-display); line-height: 1.05; }
+h2 { font-size: var(--text-section); line-height: 1.1; }
+p { margin: 0 0 var(--space-md); }
+a { color: var(--color-ink); }
+a:hover { text-decoration-color: var(--color-accent-2); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.site-nav { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.site-nav .container { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: var(--space-md); }
+.wordmark { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-lg); text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-links a { text-decoration: none; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; text-decoration: none; transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); cursor: pointer; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--color-board); color: var(--color-board-type); box-shadow: var(--cast-stock); }
+.btn--secondary { background: transparent; color: var(--color-ink); box-shadow: none; border: var(--rule-hair) solid var(--color-rule); }
+.hero { min-height: 100svh; display: flex; align-items: center; background: var(--color-desk); }
+.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg); align-items: center; padding-block: var(--space-xl); }
+.hero-text { grid-column: 1 / 6; }
+.hero-visual { grid-column: 6 / 13; }
+.lede { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+.actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.beds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.bed { background: var(--color-cotton); color: var(--color-print); border-radius: var(--radius-stock); box-shadow: var(--edge-stock), var(--cast-stock); padding: var(--space-md); }
+.bed-title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-title); margin: 0 0 var(--space-xs); }
+.bed p { margin: 0; color: var(--color-muted); }
+.bed .settled { color: var(--color-ink); font-weight: 500; }
+.section { margin-top: var(--space-3xl); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); }
+.steps li { display: grid; grid-template-columns: var(--space-xl) minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.steps .num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; font-weight: var(--display-weight); font-size: var(--text-title); color: var(--color-accent-2); }
+.steps h3 { font-size: var(--text-title); margin: 0 0 var(--space-xs); }
+.steps p { margin: 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+th { font-weight: 500; color: var(--color-muted); }
+.site-footer { border-top: var(--rule-hair) solid var(--color-rule); margin-top: var(--space-3xl); }
+.site-footer .container { padding-block: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: baseline; justify-content: space-between; }
+.site-footer p { margin: 0; color: var(--color-muted); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+body { caret-color: var(--color-ink); }
+@media (max-width: 768px) {
+  .hero-text, .hero-visual { grid-column: 1 / -1; }
+  .beds { grid-template-columns: minmax(0, 1fr); }
+  .nav-links a:not(.btn) { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="container">
+    <a class="wordmark" href="#top">Allotment</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#sample">Sample plan</a>
+      <a class="btn btn--primary" href="#start">Start a bed</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Plan the beds. Plant the season.</h1>
+        <p class="lede">Allotment turns a sketch of your garden into a planting plan.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#start">Start a bed</a>
+          <a class="btn btn--secondary" href="#sample">See a sample plan</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-slot>
+        <div class="beds">
+          <div class="bed"><p class="bed-title">Bed 1</p><p class="settled">Tomatoes</p><p>Sow in March</p></div>
+          <div class="bed"><p class="bed-title">Bed 2</p><p class="settled">Basil</p><p>Sow in April</p></div>
+          <div class="bed"><p class="bed-title">Bed 3</p><p class="settled">Carrots</p><p>Sow in March</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="how">
+    <div class="container">
+      <h2>From sketch to sowing dates</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><div><h3>Draw your beds</h3><p>Mark the size of each bed and which way it faces.</p></div></li>
+        <li><span class="num">2</span><div><h3>Pick your crops</h3><p>Allotment lists what grows well together and what does not.</p></div></li>
+        <li><span class="num">3</span><div><h3>Follow the plan</h3><p>Sow on the dates shown, and tick each bed off as you go.</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <section class="section" id="sample">
+    <div class="container">
+      <h2>A sample plan</h2>
+      <p>One small garden, three beds, one season. The dates are for a mild spring.</p>
+      <table>
+        <thead><tr><th>Bed</th><th>Crop</th><th>Sow</th></tr></thead>
+        <tbody>
+          <tr><td>Bed 1</td><td>Tomatoes</td><td>March</td></tr>
+          <tr><td>Bed 2</td><td>Basil</td><td>April</td></tr>
+          <tr><td>Bed 3</td><td>Carrots</td><td>March</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section" id="start">
+    <div class="container">
+      <h2>Start with one bed</h2>
+      <p>One bed is enough to learn the rhythm. Add more beds when the first one is growing.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#how">Start a bed</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <a class="wordmark" href="#top">Allotment</a>
+    <nav class="nav-links" aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#sample">Sample plan</a>
+      <a href="#start">Start a bed</a>
+    </nav>
+    <p>Allotment is a demo page for slop guard.</p>
+  </div>
+</footer>
+</body>
+</html>
