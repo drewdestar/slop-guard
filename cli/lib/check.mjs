@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
-const SLOP_LINT = join(ROOT, "skills", "hallmark", "scripts", "sloplint.mjs");
+const SLOP_LINT = join(ROOT, "skills", "slopguard-themes", "scripts", "sloplint.mjs");
 const CROSS_MAP_PATH = join(ROOT, "data", "cross-map.json");
 
 export function loadCrossMap() {
@@ -44,7 +44,7 @@ function findDialLine() {
 }
 
 // Rules no mechanical check can settle. They stay open until a human
-// attests them. Listed from the anti-slop Delivery Gate.
+// attests them. Listed from the slop guard Delivery Gate.
 const MANUAL_ITEMS = [
   { rule: "R-23", item: "No visual asset was made without explicit instruction or confirmation, or an honest placeholder was used." },
   { rule: "R-37", item: "Design direction was loaded from DESIGN.md or a brief, or the output is labelled draft without direction with honest dials 1, 1, 1." },
@@ -80,7 +80,7 @@ export function buildReport(targets, sloplintResult, crossMap) {
       fix: f.fix,
       rules: entry ? entry.rules : [],
       strength: entry ? entry.strength : null,
-      note: entry ? entry.note : "Hallmark gate with no R equivalent.",
+      note: entry ? entry.note : "Theme gate with no R equivalent.",
     };
   };
 

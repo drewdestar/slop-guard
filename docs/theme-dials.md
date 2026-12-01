@@ -1,9 +1,9 @@
 # Theme dials
 
 `data/theme-dials.json` gives an ENERGY, RHYTHM and MOTION starting value
-for each of the 50 hallmark themes. These numbers are a slop guard addition.
-They are not upstream content. hallmark has no global dials, and only 16 of
-its 50 themes carry per-theme dials, mostly colourways.
+for each of the 50 slop guard themes. These numbers are a slop guard addition.
+They are a slop guard addition. The themes have no global dials, and only 16 of
+the 50 themes carry per-theme dials, mostly colourways.
 
 ## Derivation
 

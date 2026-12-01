@@ -1,5 +1,15 @@
 # Guide
 
+- [Install](#install)
+- [Modes](#modes)
+- [Skills](#skills)
+- [The workflow, step by step](#the-workflow-step-by-step)
+- [The cross-map](#the-cross-map)
+- [Redesign and audit](#redesign-and-audit)
+- [Pixel clones](#pixel-clones)
+- [Reference](#reference)
+- [FAQ](#faq)
+
 ## Install
 
 slop guard needs Node 18 or later, and nothing else. The CLI uses the Node
@@ -18,19 +28,35 @@ cd slop-guard
 node cli/slopguard.mjs init --agent claude-code --global
 ```
 
-`--agent` takes `claude-code`, `codex`, `cursor`, `opencode`, `agents`, or
-`all`. Leave off `--global` to install into the current project. `--force`
-overwrites skills that are already there. `--dry-run` prints what would be
-copied. `--list` prints the nine skills.
+`--agent` takes one of `claude-code`, `antigravity`, `codex`, `opencode`,
+`cursor`, `cline`, `amp`, `gemini`, `hermes`, `copilot`, `kimi`, `deepseek`,
+`muse`, `kilo`, `qoder`, `pi`, `qwen`, `agents`, or `all`. Leave off
+`--global` to install into the current project. `--force` overwrites skills
+that are already there. `--dry-run` prints what would be copied. `--list`
+prints the nine skills. `--update` refreshes every copy already on disk, in
+every agent folder at once.
 
 Where they land:
 
 | Agent | Project | Global |
 | --- | --- | --- |
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` |
 | Codex | `.codex/skills/` | `~/.agents/skills/` |
-| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
+| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
+| Cline | `.cline/skills/` | `~/.cline/skills/` |
+| Amp | `.agents/skills/` | `~/.config/agents/skills/` |
+| Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` |
+| Hermes | `.hermes/skills/` | `~/.hermes/skills/` |
+| GitHub Copilot | `.agents/skills/` | `~/.agents/skills/` |
+| Kimi Code | `.agents/skills/` | `~/.agents/skills/` |
+| DeepSeek Harness | `.agents/skills/` | `~/.agents/skills/` |
+| Muse Code | `.agents/skills/` | `~/.agents/skills/` |
+| Kilo Code | `.agents/skills/` | `~/.agents/skills/` |
+| Qoder | `.qoder/skills/` | `~/.qoder/skills/` |
+| Pi | `.pi/skills/` | `~/.pi/agent/skills/` |
+| Qwen Code | `.qwen/skills/` | `~/.agents/skills/` |
 | agents (shared) | `.agents/skills/` | `~/.agents/skills/` |
 
 After installing, start a new agent session. Skills load when a session
@@ -45,7 +71,7 @@ node cli/slopguard.mjs check ./index.html
 node cli/slopguard.mjs deal --prompt "a booking page for a small hotel"
 ```
 
-The single-file anti-slop filter, `antislop.md`, works on its own too: paste
+The single-file slop guard filter, `rules.md`, works on its own too: paste
 it into any chat window.
 
 ## Modes
@@ -64,6 +90,46 @@ lives in `~/.config/slopguard/settings.json`.
 - **after**: audit work that already exists. Findings go in
   `slop-guard/audit-001-YYYY-MM-DD.md`, numbered, each citing the rule or
   gate it breaks. Change nothing until the user approves specific numbers.
+
+## Skills
+
+<!-- slopguard:skills:start -->
+### slopguard
+
+The orchestrator. Load it when a build needs the filter and the themes in one run: it deals a theme, runs the dials, and closes with one Delivery Gate report.
+
+### slopguard-core
+
+The core, and it is always loaded. All 40 rules and the Delivery Gate live here, so every task gets them whether or not anything else is picked.
+
+### slopguard-ui
+
+Load it when the work shows on screen: layout, color, components, decoration, motion, structure, performance.
+
+### slopguard-copy
+
+Load it when the work writes words: headlines, calls to action, tone, landing page text, product prose. It takes out the excited, empty voice and the made-up numbers.
+
+### slopguard-human
+
+Load it when real people have to use the result: readable colors, keyboard use, visible focus, button states, interaction affordances, and the contrast checker.
+
+### slopguard-mobile
+
+Load it when one page has to work on a phone and a desktop: reflow, breakpoints, overflow, tap targets, mobile navigation.
+
+### slopguard-code
+
+Load it when the work writes or reviews code comments: take out the filler a machine adds out of habit and keep the ones that carry information.
+
+### slopguard-pixel
+
+Load it when a page has to match a reference, or a measured design spec has to come from one: a screenshot, a live link, or a recording into HTML and CSS, or a design.md.
+
+### slopguard-themes
+
+Load it when a new page needs a direction: 50 themes, the deal, the Picks block, sloplint gates, redesign and audit.
+<!-- slopguard:skills:end -->
 
 ## The workflow, step by step
 
@@ -129,22 +195,22 @@ same rules and checks.
 
 ### 3. Build
 
-- Load only the skill files the task needs. The core `antislop` skill always
-  loads. Add `antislop-ui`, `antislop-copywriting`, `antislop-human`,
-  `antislop-layoutmobile`, `antislop-code` or `antislop-pixel` when the task
-  calls for them. Load `hallmark` for the theme, the Picks block and the
+- Load only the skill files the task needs. The core `slopguard-core` skill always
+  loads. Add `slopguard-ui`, `slopguard-copy`, `slopguard-human`,
+  `slopguard-mobile`, `slopguard-code` or `slopguard-pixel` when the task
+  calls for them. Load `slopguard-themes` for the theme, the Picks block and the
   sweep.
 - Every decision gets a one-line reason, written down (R-31). If the reason
   cannot be written in one line, the decision is not valid.
 - The Picks block is the single decision record for the run: Shape, Theme,
   Chrome, Hero, Signature, Sections, Material, Sweep. Its format is in
-  `skills/hallmark/SKILL.md`.
-- The first CSS comment is the Hallmark stamp, with the theme, the shape,
+  `skills/slopguard-themes/SKILL.md`.
+- The first CSS comment is the Slop guard stamp, with the theme, the shape,
   the job and the axes. Add a slop guard line under it with the declared
   dials.
 - The hero is built alone, rendered and reviewed cold before the rest of the
   page exists.
-- During a pixel clone, do not apply anti-slop. Offer the audit once after
+- During a pixel clone, do not apply slop guard. Offer the audit once after
   the pixel gate passes.
 
 ### 4. Sweep
@@ -196,9 +262,9 @@ record is not a PASS.
 
 ## The cross-map
 
-`data/cross-map.json` maps hallmark gates to the anti-slop rules they touch.
-`docs/cross-map.md` explains it: 83 mappings, 30 hallmark-only gates, 18
-antislop-only rules. A mapping is `direct` when the gate checks the same
+`data/cross-map.json` maps theme gates to the slop guard rules they touch.
+`docs/cross-map.md` explains it: 83 mappings, 30 themes-only gates, 18
+core-only rules. A mapping is `direct` when the gate checks the same
 thing the rule forbids, and `partial` when the gate checks one half of the
 rule. Use it to read a `slopguard check` report: each finding carries its
 gate, its grade, and its R rules.
@@ -209,42 +275,88 @@ Rebuild a page and keep its content and wiring, or report only. These are
 skill invocations, not CLI commands. Ask the agent:
 
 ```text
-use hallmark to redesign ./src/app
-use hallmark to audit ./index.html
+use slop guard to redesign ./src/app
+use slop guard to audit ./index.html
 ```
 
 Three depths: `polish` (only the tells), `restyle` (keep the layout), `full`
 (change the system and the layout). The full flow is in
-`skills/hallmark/references/redesign.md`.
+`skills/slopguard-themes/references/redesign.md`.
 
 ## Pixel clones
 
-`antislop-pixel` reproduces a reference website 1:1, or extracts a measured
+`slopguard-pixel` reproduces a reference website 1:1, or extracts a measured
 `design.md`, from a screenshot, a live link, or a screen recording. Read
-`skills/antislop-pixel/SKILL.md` first. It needs Python 3 and Playwright for
+`skills/slopguard-pixel/SKILL.md` first. It needs Python 3 and Playwright for
 live capture, and ffmpeg for recordings. Run `doctor.py` once per machine to
 check the local tools.
+
+## Reference
+
+### Which version do I have?
+
+`slopguard version` prints the CLI release. An installed core skill carries
+the same release in its `VERSION` file: open
+`skills/slopguard-core/VERSION` in any installed copy. When the two
+disagree, run `slopguard init --update` and start a new session.
+
+### Remove
+
+Delete the skill folders from the agent folders, and delete the pointer
+block from the project entry file when one was added. `slopguard init`
+writes no registry and no other files, so nothing else needs cleaning. The
+mode file at `~/.config/slopguard/settings.json` can stay or go; delete it
+to be asked again.
+
+### What slop guard does not do
+
+- It does not pick a direction. A page with no direction gets dials 1, 1, 1
+  and the `draft without direction` label, not a style.
+- It does not invent assets, numbers, testimonials, or nav targets. A claim
+  with no source stays out.
+- It does not replace the human review. The judged gates and the
+  click-through in the Delivery Gate need a person.
+- It does not update itself. A new release arrives by pulling the repo and
+  running `slopguard init --update`.
+
+### Something is wrong
+
+- **`slopguard check` says sloplint did not return JSON.** Run
+  `slopguard lint` on the same target and read its output: the linter
+  failed before it could report.
+- **A skill does not load.** Start a new agent session first; skills load
+  at session start. Then check the folder the agent reads, in the install
+  table above. A second copy in another folder the agent also reads can
+  shadow the first; keep one copy per agent.
+- **The theme index is stale.** Run
+  `node skills/slopguard-themes/scripts/theme.mjs index` from the repo root
+  after editing a theme file, and commit the changed `index.json`.
+- **The guide catalogue is stale.** Run `node scripts/skill-index.mjs`.
+- **The core skill disagrees with `rules.md`.** Run
+  `node scripts/sync-core-skill.mjs`.
 
 ## FAQ
 
 **Is slop guard a style guide?**
-No. anti-slop is a filter, hallmark is a material system. Together they
+No. Slop guard has two halves: a filter and a material system. Together they
 refuse technique without purpose and give the page a direction. The
 direction itself is still yours.
 
 **Which agents does it work with?**
-Claude Code, Codex, Cursor, OpenCode, and anything that reads a shared
-`.agents/skills/` folder. The skills are plain Markdown, so other agents can
-read them from the `skills/` folder directly.
+Claude Code, Antigravity, Codex, OpenCode, Cursor, Cline, Amp, Gemini CLI,
+Hermes, GitHub Copilot, Kimi Code, DeepSeek Harness, Muse Code, Kilo Code,
+Qoder, Pi, Qwen Code, and anything that reads a shared `.agents/skills/`
+folder. The skills are plain Markdown, so other agents can read them from
+the `skills/` folder directly.
 
 **Does check replace the human review?**
 No. It automates the mechanical half of the Delivery Gate. The judged gates
 and the click-through still need a person.
 
 **Can I use only one half?**
-Yes. The anti-slop skills and the hallmark skill are intact in `skills/`.
+Yes. The core filter skills and the themes skill are intact in `skills/`.
 Use either alone. The mix is in the `slopguard` skill and the CLI.
 
 **Why is there no em dash anywhere?**
-R-02 forbids em dashes in agent-written text, and hallmark validates the
+R-02 forbids em dashes in agent-written text, and slop guard validates the
 same ban in themes. This repo enforces it with `npm run check`.

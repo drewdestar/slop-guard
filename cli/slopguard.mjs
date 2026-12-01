@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// slop guard: one CLI for the anti-slop filter and the hallmark themes.
+// slop guard: one CLI for the filter and the themes.
 // Zero dependencies, Node 18 or later.
 
 import { spawnSync } from "node:child_process";
@@ -7,19 +7,19 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildReport, loadCrossMap, printReport, runSloplint } from "./lib/check.mjs";
-import { AGENTS, SKILLS, install, readSettings, saveMode } from "./lib/install.mjs";
+import { AGENTS, SKILLS, findDuplicateReads, install, readSettings, saveMode, updateInstalled } from "./lib/install.mjs";
 import { printDials } from "./lib/dials.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
-const SLOP_LINT = join(ROOT, "skills", "hallmark", "scripts", "sloplint.mjs");
-const THEME = join(ROOT, "skills", "hallmark", "scripts", "theme.mjs");
+const SLOP_LINT = join(ROOT, "skills", "slopguard-themes", "scripts", "sloplint.mjs");
+const THEME = join(ROOT, "skills", "slopguard-themes", "scripts", "theme.mjs");
 
 function version() {
   return JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
 }
 
-const HELP = `slop guard ${version()}. The anti-slop filter and the hallmark themes in one tool.
+const HELP = `slop guard ${version()}. Design quality toolkit. One CLI, one gate.
 
 Usage:
   slopguard check <file-or-dir...> [--render] [--json]
@@ -36,8 +36,9 @@ Usage:
       Draw the page anatomy for a job.
   slopguard dials [slug]
       Print the dial suggestion for one theme, or for all 50 themes.
-  slopguard init [--agent <name>] [--global|--project] [--list] [--dry-run] [--force] [--mode <during|after|ask>]
+  slopguard init [--agent <name>] [--global|--project] [--list] [--dry-run] [--force] [--update] [--mode <during|after|ask>]
       Install the skills. Agents: ${Object.keys(AGENTS).join(", ")}, or all.
+      --update refreshes every copy already on disk, in every agent folder.
   slopguard version
   slopguard --help
 
@@ -122,6 +123,7 @@ if (command === "init") {
   let dryRun = false;
   let force = false;
   let mode = null;
+  let update = false;
   for (let i = 0; i < rest.length; i += 1) {
     const arg = rest[i];
     if (arg === "--list") {
@@ -134,6 +136,7 @@ if (command === "init") {
     else if (arg === "--project") scope = "project";
     else if (arg === "--dry-run") dryRun = true;
     else if (arg === "--force") force = true;
+    else if (arg === "--update") update = true;
     else if (arg === "--mode") {
       mode = rest[i + 1];
       i += 1;
@@ -144,6 +147,23 @@ if (command === "init") {
   if (mode) {
     const path = saveMode(mode);
     console.log(`mode saved: ${mode} (${path})`);
+  }
+  if (update) {
+    const refreshed = updateInstalled({
+      skillsRoot: join(ROOT, "skills"),
+      dryRun,
+    });
+    if (refreshed.length === 0) {
+      console.log("no installed copies found. Nothing to update.");
+    } else {
+      for (const r of refreshed) {
+        const from = r.from ? `slopguard ${r.from}` : "a release that records no version";
+        const to = r.to ? `slopguard ${r.to}` : "this release";
+        console.log(`${r.agent} (${r.scope}) ${r.path}: ${from} -> ${to} (${r.skills} skills)`);
+      }
+      console.log(`updated ${refreshed.length} folder(s). Start a new agent session for the new rules to load.`);
+    }
+    process.exit(0);
   }
   const agents = agent === "all" ? Object.keys(AGENTS) : [agent];
   for (const name of agents) {
@@ -159,9 +179,12 @@ if (command === "init") {
   for (const r of results) {
     console.log(`${r.agent} ${r.skill}: ${r.status} -> ${r.to}`);
   }
-  const installed = results.filter((r) => r.status === "installed").length;
+  const installed = results.filter((r) => r.status === "installed" || r.status === "shared").length;
   const existing = results.filter((r) => r.status === "exists").length;
   console.log(`done: ${installed} installed, ${existing} already present (use --force to overwrite). Current mode: ${readSettings().mode || "ask"}.`);
+  for (const dup of findDuplicateReads(agents, scope)) {
+    console.log(`note: ${dup.agent} reads skills from both ${dup.paths.join(" and ")}. It may load either copy. Remove one of them to be safe.`);
+  }
   process.exit(0);
 }
 

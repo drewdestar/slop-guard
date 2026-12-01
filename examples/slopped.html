@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Inter, system-ui, sans-serif; background: #fff; color: #111; }
+  .hero { width: 100vw; min-height: 100vh; padding: 80px 24px; text-align: center; background: linear-gradient(135deg, #7c3aed, #2563eb); color: #fff; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #ddd; margin-bottom: 16px; }
+  h1 { font-size: 56px; line-height: 1.05; background: linear-gradient(90deg, #a78bfa, #60a5fa); -webkit-background-clip: text; color: transparent; }
+  .sub { font-size: 18px; margin: 20px 0 32px; color: #e5e7eb; }
+  .cta { display: inline-block; background: #2563eb; color: #fff; padding: 14px 28px; border-radius: 999px; font-size: 16px; text-decoration: none; box-shadow: 0 0 24px rgba(37, 99, 235, 0.6); transition: all 0.3s ease; }
+  .cta:hover { transform: scale(1.05); }
+  .label { font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #888; text-align: center; margin: 48px 0 16px; }
+  .logos { display: flex; justify-content: center; gap: 32px; color: #999; font-weight: 700; }
+  .features { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; padding: 48px; }
+  .card { background: #f9fafb; border-radius: 16px; padding: 32px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); transition: all 0.3s ease; }
+  .card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 0 32px rgba(124, 58, 237, 0.4); }
+  .card .icon { font-size: 32px; }
+  .card h3 { font-size: 20px; margin: 12px 0 8px; }
+  .card p { color: #666; }
+  .card .inner { background: #fff; border-radius: 12px; padding: 16px; margin-top: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .stats { text-align: center; padding: 48px; }
+  .stats .big { font-size: 48px; font-weight: 800; background: linear-gradient(90deg, #7c3aed, #2563eb); -webkit-background-clip: text; color: transparent; }
+  .quote { max-width: 600px; margin: 48px auto; text-align: center; font-style: italic; color: #555; }
+  footer { background: #111827; color: #9ca3af; padding: 48px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+  footer h4 { color: #fff; margin-bottom: 12px; }
+  footer a { color: #9ca3af; text-decoration: none; display: block; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">✨ Introducing Nexus AI 2.0 ✨</p>
+  <h1>The Revolutionary AI-Powered Platform for Modern Teams</h1>
+  <p class="sub">Seamless, effortless, next-generation productivity. Unlock your potential with cutting-edge intelligence.</p>
+  <a class="cta" href="#">Get Started →</a>
+  <a class="cta" href="#" style="background: transparent; border: 1px solid #fff; box-shadow: none;">Learn More →</a>
+</header>
+<p class="label">Trusted By</p>
+<div class="logos"><span>ACME</span><span>NEXUS</span><span>GLOBEX</span><span>INITECH</span></div>
+<section class="features">
+  <div class="card"><div class="icon">⚡</div><h3>Lightning Fast</h3><p>Supercharge your workflow with blazing speed and robust power.</p><div class="inner"><p>Nested card content.</p></div></div>
+  <div class="card"><div class="icon">✨</div><h3>AI Powered</h3><p>Our intelligent engine elevates every task to world-class quality.</p><div class="inner"><p>Nested card content.</p></div></div>
+  <div class="card"><div class="icon">🚀</div><h3>Future Proof</h3><p>Best-in-class, industry-leading, mission-critical performance.</p><div class="inner"><p>Nested card content.</p></div></div>
+</section>
+<section class="stats">
+  <p class="big">10,000% ROI</p>
+  <p>Join 50,000+ happy customers who transformed their business.</p>
+</section>
+<blockquote class="quote">
+  "Nexus changed everything for us. Absolutely revolutionary!"<br>
+  Jane Doe, CEO of Acme Corp
+</blockquote>
+<footer>
+  <div><h4>Product</h4><a href="#">Features</a><a href="#">Pricing</a><a href="#">Integrations</a></div>
+  <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Blog</a></div>
+  <div><h4>Resources</h4><a href="#">Docs</a><a href="#">Guides</a><a href="#">Support</a></div>
+  <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+</footer>
+</body>
+</html>

@@ -9,26 +9,26 @@
   reformatting.
 - Add a test that fails before the fix and passes with it. Script tests live
   beside the script as `<script>.test.mjs`. New sloplint behavior needs a
-  fixture page under the hallmark fixtures and an expectation in the smoke
+  fixture page under the slop guard fixtures and an expectation in the smoke
   test.
 - No dependencies. The CLI uses the Node standard library only. Leave
   `package.json` dependency lists alone.
 - Build paths with `node:path` so they work on Windows. Print forward slashes
   in anything meant for HTML.
 
-## Upstream files
+## Shipped files
 
-Files copied from anti-slop or hallmark live under `skills/antislop*/`,
-`skills/hallmark/`, `antislop.md` and `rules/`. Do not edit them in place to
-add slop guard behavior. If upstream changes, update the copy in one commit
-and record the new upstream version in `NOTICE.md` and `README.md`. If a
-slop guard addition needs to touch an upstream file, put the addition in a
+The core filter skills live under `skills/slopguard-core*/`,
+`skills/slopguard-themes/`, `rules.md` and `rules/`. Do not edit them in place to
+add slop guard behavior. If a new slop guard release changes them, update the copy in one commit
+and record the new version in `NOTICE.md` and `README.md`. If a
+slop guard addition needs to touch a shipped file, put the addition in a
 slop guard file instead and point at it.
 
-New rules and new themes do not belong in the upstream copies. A new rule
+New rules and new themes do not belong in the shipped copies. A new rule
 goes in `docs/` as a slop guard addition, clearly marked. A new theme goes in
-`skills/hallmark/references/themes/` only if it follows the hallmark theme
-contract in `skills/hallmark/references/themes/README.md`, and it must pass
+`skills/slopguard-themes/references/themes/` only if it follows the slop guard theme
+contract in `skills/slopguard-themes/references/themes/README.md`, and it must pass
 `theme.mjs validate`.
 
 ## Checks

@@ -1,68 +1,66 @@
-# Comparison: what each upstream lacks, and what slop guard adds
+# Comparison: the two halves, and what slop guard adds
 
-Both upstreams were read in full before this file was written. The gap lists
+Both halves were read in full before this file was written. The gap lists
 below are concrete and checkable in the source. The study notes live outside
 this repo.
 
-## What anti-slop has that hallmark lacks
+## What the core filter has that the themes lack
 
-anti-slop v4.0.1, `miqdadbadjuber/anti-slop`:
+The core filter, rules R-01 to R-40 in `rules.md`:
 
 - 40 numbered rules, R-01 to R-40, in three tiers, with a written Delivery
-  Gate. hallmark has gates 1 to 85 plus F1 to F26, but no mapping to the R
+  Gate. The themes have gates 1 to 85 plus F1 to F26, but no mapping to the R
   numbers and no delivery report.
-- The ENERGY, RHYTHM and MOTION dials, each 1, 2 or 3. hallmark has no
-  global dials. Its per-theme dials exist on only 16 of 50 themes, mostly
+- The ENERGY, RHYTHM and MOTION dials, each 1, 2 or 3. The themes have no
+  global dials. Their per-theme dials exist on only 16 of 50 themes, mostly
   colourways, with no numeric values and no dial that governs energy or
   rhythm across themes.
 - The Design Read: one declared line before generating, with three branches
-  for direction present, ambiguous, or absent. hallmark has a pre-emit
+  for direction present, ambiguous, or absent. The themes have a pre-emit
   critique and two fresh-context reviews, but no Design Read.
 - The Delivery Gate: four blocks, PASS or FAIL per item with concrete
-  evidence, one FAIL means do not ship. hallmark has the Step 7 Sweep, but
+  evidence, one FAIL means do not ship. The themes have the Step 7 Sweep, but
   no standalone delivery checklist and no report artifact.
 - The honesty rules for content: R-17 (no unsourced numbers), R-18 (no fake
   testimonials), R-23 (ask before making assets), R-36 (no fabricated
   claims), R-37 (direction required), R-38 (real content or honest
-  placeholder). hallmark catches invented metrics in gate 46a, but the rest
+  placeholder). The themes catch invented metrics in gate 46a, but the rest
   is unmapped.
 - R-35, verify before you deliver: run the app and click every control, with
-  the result recorded. hallmark measures the render tier, it does not click
+  the result recorded. The themes measure the render tier, they do not click
   through for you.
 - Seven skills for copywriting, accessibility, mobile layout, code comments
-  and pixel clones. hallmark has one skill for page design.
-- The installer covering 17 agents and 8 plugin doors in code. Upstream docs
-  say 10 doors, the `PLUGIN_DOORS` array holds 8.
+  and pixel clones. The themes have one skill for page design.
 
-## What hallmark has that anti-slop lacks
+## What the themes have that the core filter lacks
 
-hallmark v2.0.0, `Nutlope/hallmark`:
+The themes, 50 themes in `skills/slopguard-themes/`:
 
 - 50 themes, each a material with tokens, type, surfaces, range, controls,
-  motion, voice and do-nots. anti-slop has no theme system at all. Its only
+  motion, voice and do-nots. The core filter has no theme system at all. Its only
   answer to direction is `DESIGN.md`, which the user must write.
 - `theme.mjs deal`: a weighted random deal of three themes, with rotation
-  against the last three builds. anti-slop has no theme dealing.
+  against the last three builds. The core filter has no theme dealing.
 - `theme.mjs draw`: a layout draw for the page anatomy, per job.
 - sloplint: a mechanical gate checker, 4,426 lines, zero dependencies, over
   HTML, CSS, JSX, TSX, Vue, Svelte and Astro, plus a render tier at eight
-  widths. anti-slop has no linter for its output. Its only repo checker
-  guards anti-slop itself, and its Delivery Gate is a manual checklist.
+  widths. The core filter has no linter for its output. Its only repo checker
+  guards slop guard itself, and its Delivery Gate is a manual checklist.
 - The Picks block: the single decision record for a run.
 - The stamp: the first CSS comment carrying shape, theme, job, axes and
   review outcomes, which sloplint reads.
 - The Floor, Reflex, Finish and Ledger tiers with waivers, answers and
-  dismissals on the record. anti-slop tiers are Hard Gate, Purpose-Gate and
+  dismissals on the record. The core filter tiers are Hard Gate, Purpose-Gate and
   Quality Locks, with no waiver mechanism.
 - Redesign and audit flows with `--before` and `--kept` verification.
-- 755 openly licensed photos from Wikimedia Commons, picked per subject and
+- 755 Unsplash photographs under the Unsplash License, picked per subject and
   credited on the page.
 - The `check` command for theme axis collisions, and `scaffold` for writing
   `tokens.css` and `base.css`.
 
 ## What slop guard adds
 
-None of this exists in either upstream. Each item is new work in this repo,
+None of this exists in either half. Each item is new work in this repo,
 marked as such where it appears:
 
 1. **One CLI, `cli/slopguard.mjs`.** `check` runs sloplint and prints the
@@ -70,9 +68,9 @@ marked as such where it appears:
    theme.mjs. `deal` and `draw` are shortcuts. `dials` prints theme dial
    suggestions. `init` installs all nine skills and saves the mode
    preference. Zero dependencies, Node 18 or later.
-2. **The cross-map, `data/cross-map.json`.** 83 mappings from hallmark gates
-   to anti-slop rules, each marked direct or partial with a note. 30
-   hallmark-only gates and 18 antislop-only rules are listed with reasons.
+2. **The cross-map, `data/cross-map.json`.** 83 mappings from theme gates
+   to core rules, each marked direct or partial with a note. 30
+   themes-only gates and 18 core-only rules are listed with reasons.
    Explained in `docs/cross-map.md`.
 3. **Theme dial suggestions, `data/theme-dials.json`.** ENERGY, RHYTHM and
    MOTION starting values for all 50 themes, generated by
@@ -82,7 +80,7 @@ marked as such where it appears:
    mechanical half from sloplint output and lists the human half, direction,
    assets, claims and click-through, as open attestation items.
 5. **One install for nine skills.** The orchestrator skill `slopguard` plus
-   the seven anti-slop skills plus the hallmark skill, installed by one
+   the seven core filter skills plus the themes skill, installed by one
    command into five agent layouts.
 6. **A before and after example, `examples/`.** One slopped page and the
    same page guarded, both verified by the smoke test.
@@ -92,13 +90,13 @@ marked as such where it appears:
 
 ## What slop guard deliberately does not add
 
-- No new R rule and no new hallmark gate. The cross-map only connects what
+- No new R rule and no new theme gate. The cross-map only connects what
   already exists. A genuinely new rule belongs in `docs/` as a slop guard
-  proposal, not as a silent edit to an upstream file.
-- No new theme. The 50 themes are upstream. A new theme must follow the
-  hallmark theme contract and pass `theme.mjs validate`.
+  proposal, not as a silent edit to a shipped file.
+- No new theme. The 50 themes ship with the repo. A new theme must follow the
+  slop guard theme contract and pass `theme.mjs validate`.
 - No npm publish yet. Install from the clone until a release is cut.
-- No theme-aware motion tokens. hallmark plans them, anti-slop does not
+- No theme-aware motion tokens. The themes plan them; the core filter does not
   have them, and inventing per-theme durations without measuring would be
   fabrication. The dial suggestions are a starting point, and the theme
   Motion section governs.

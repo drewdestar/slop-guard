@@ -60,7 +60,7 @@ The full skill is `skills/slopguard/SKILL.md`. The full guide is
 | `slopguard deal [--prompt]` | Deal three themes |
 | `slopguard draw --material --job` | Draw the page anatomy for a job |
 | `slopguard dials [slug]` | Dial suggestions for one theme, or all fifty |
-| `slopguard init [--agent] [--global] [--mode]` | Install the skills |
+| `slopguard init [--agent] [--global\|--project] [--list] [--dry-run] [--force] [--update] [--mode]` | Install the skills, or refresh every installed copy with `--update` |
 | `slopguard version` | Print the version |
 
 ## Skills
@@ -68,18 +68,18 @@ The full skill is `skills/slopguard/SKILL.md`. The full guide is
 | Skill | Covers |
 | --- | --- |
 | slopguard | The merged workflow: filter plus themes in one run |
-| antislop | The core filter: 40 rules, dials, Design Read, Delivery Gate |
-| antislop-ui | Layout, color, components, decoration, motion, structure, performance |
-| antislop-copywriting | Headlines, CTAs, tone, fake stats, anti-AI writing |
-| antislop-human | Contrast, keyboard, focus, states, interaction affordances |
-| antislop-layoutmobile | Reflow across screen widths, breakpoints, grids, overflow, tap targets |
-| antislop-code | AI-slop comments: which to remove, which to keep |
-| antislop-pixel | Reference measurement into HTML and CSS, or a measured design.md |
-| hallmark | 50 themes, theme dealing, lint gates, redesign and audit |
+| slopguard-core | The core filter: 40 rules, dials, Design Read, Delivery Gate |
+| slopguard-ui | Layout, color, components, decoration, motion, structure, performance |
+| slopguard-copy | Headlines, CTAs, tone, fake stats, anti-AI writing |
+| slopguard-human | Contrast, keyboard, focus, states, interaction affordances |
+| slopguard-mobile | Reflow across screen widths, breakpoints, grids, overflow, tap targets |
+| slopguard-code | AI-slop comments: which to remove, which to keep |
+| slopguard-pixel | Reference measurement into HTML and CSS, or a measured design.md |
+| slopguard-themes | 50 themes, theme dealing, lint gates, redesign and audit |
 
 ## Themes
 
-Ten of the fifty. A theme is a material, not a plan: it never says what a page contains or in what order, so two prompts in one theme make two different pages. Each is one file of at most 8 KB in `skills/hallmark/references/themes/` with a picture beside it.
+Ten of the fifty. A theme is a material, not a plan: it never says what a page contains or in what order, so two prompts in one theme make two different pages. Each is one file of at most 8 KB in `skills/slopguard-themes/references/themes/` with a picture beside it.
 
 <table>
   <tr>

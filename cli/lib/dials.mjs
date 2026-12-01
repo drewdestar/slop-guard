@@ -1,4 +1,4 @@
-// Dial suggestions per hallmark theme, from data/theme-dials.json.
+// Dial suggestions per slop guard theme, from data/theme-dials.json.
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

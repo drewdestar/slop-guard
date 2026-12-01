@@ -1,6 +1,6 @@
 node_modules/
-.hallmark/
-.antislop-pixel/
+.slopguard/
+.slopguard-pixel/
 .DS_Store
 *.log
 dist/

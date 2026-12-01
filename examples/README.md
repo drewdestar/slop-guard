@@ -14,7 +14,7 @@ card (4), `transition: all` (10a), colour literals with no tokens (48), a
 missing stamp (20), and no focus state or reduced-motion fallback (26a, 27).
 
 ```bash
-node ../skills/hallmark/scripts/sloplint.mjs slopped.html
+node ../skills/slopguard-themes/scripts/sloplint.mjs slopped.html
 ```
 
 Exit 1.
@@ -22,13 +22,13 @@ Exit 1.
 ## guarded.html
 
 The same product after slop guard. Built in the Coral theme, with the theme
-tokens adapted from `skills/hallmark/references/themes/coral.md` (texture
+tokens adapted from `skills/slopguard-themes/references/themes/coral.md` (texture
 tokens left out, the page uses no generated textures), dials ENERGY 1,
-RHYTHM 1, MOTION 1, and a Hallmark stamp plus a slop guard line. It passes
+RHYTHM 1, MOTION 1, and a Slop guard stamp plus a slop guard line. It passes
 sloplint clean: 0 FAIL, 0 REFLEX, 0 WARN.
 
 ```bash
-node ../skills/hallmark/scripts/sloplint.mjs guarded.html
+node ../skills/slopguard-themes/scripts/sloplint.mjs guarded.html
 slopguard check guarded.html
 ```
 
