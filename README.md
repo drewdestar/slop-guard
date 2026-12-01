@@ -1,17 +1,21 @@
 # slop guard
 
-**The anti-slop filter and the hallmark themes in one tool. One workflow, one report.**
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/Node-18%2B-green.svg)](package.json)
 
-anti-slop stops generic UI, text and AI-shaped code. hallmark deals a theme
-from a catalog of fifty materials and lints the result. slop guard runs both:
-the filter sets the rules and the dials, the theme gives the direction, the
-linter checks the mechanics, and one Delivery Gate report closes the run.
+Design quality toolkit. One CLI, one gate, keeps interfaces real and free of AI slop.
 
-- anti-slop v4.0.1 by Miqdad Badjuber, MIT
-- hallmark v2.0.0 by Together AI, MIT
-- Full credits in [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE)
+slop guard checks a design against 40 rules, deals a theme from a catalog of fifty materials, lints the result, and closes the run with one Delivery Gate report. It is built for people who ship interfaces and are tired of output that looks generated.
 
-## Install
+## What it does
+
+- Checks HTML and CSS against 40 design rules, from layout and color to copy and motion.
+- Deals a theme for the job: fifty materials, each with starting dials for energy, rhythm, and motion.
+- Lints the result and maps every finding to the rules it touches.
+- Prints one Delivery Gate report. Nothing ships until the gate is clean.
+- Installs nine skills into your agent, with a saved mode preference.
+
+## Quickstart
 
 Needs Node 18 or later. No dependencies.
 
@@ -26,32 +30,22 @@ Other agents: `--agent codex`, `cursor`, `opencode`, or `agents`. Leave off
 shows the nine skills. See [GUIDE.md](GUIDE.md) for every agent and every
 option.
 
-## Use it in one run
+Then run a check:
 
 ```bash
 slopguard deal --prompt "a booking page for a small hotel"
 slopguard check ./index.html
 ```
 
-`deal` offers three themes that fit the prompt. `check` runs sloplint, maps
-every finding to the R rules it touches, and prints the Delivery Gate report.
-Exit 1 on any FAIL or REFLEX. Nothing ships until the gate is clean.
+`deal` offers three themes that fit the prompt. `check` runs the linter and prints the Delivery Gate report. It exits 1 on any FAIL or REFLEX.
 
 ## How a build runs
 
-1. **Pre-flight.** Read the project and the real product. Ask once for the
-   material the build needs. Nothing is invented.
-2. **Design Read.** Declare one line: the page kind, the audience, the visual
-   language, and the dials ENERGY, RHYTHM, MOTION, each 1, 2 or 3. No
-   direction means `draft without direction` and honest dials 1, 1, 1.
-3. **Deal a theme.** `slopguard deal` offers three. A theme suggests starting
-   dials (`slopguard dials coral`), but the Design Read wins.
-4. **Build.** One focal point per screen, one deliberate accent, one identity
-   motif. Every decision gets a one-line reason, written down.
-5. **Sweep and gate.** `slopguard check` runs sloplint and prints the four
-   Delivery Gate blocks: Hard Gate, Purpose-Gate, Liveliness, Craftsmanship.
-   Fix every FAIL. Fix or waive every REFLEX. The human half, direction,
-   assets, claims and the click-through, is listed as open attestation.
+1. **Pre-flight.** Read the project and the real product. Ask once for the material the build needs. Nothing is invented.
+2. **Design Read.** Declare one line: the page kind, the audience, the visual language, and the dials ENERGY, RHYTHM, MOTION, each 1, 2 or 3. No direction means `draft without direction` and honest dials 1, 1, 1.
+3. **Deal a theme.** `slopguard deal` offers three. A theme suggests starting dials (`slopguard dials coral`), but the Design Read wins.
+4. **Build.** One focal point per screen, one deliberate accent, one identity motif. Every decision gets a one-line reason, written down.
+5. **Sweep and gate.** `slopguard check` prints the four Delivery Gate blocks: Hard Gate, Purpose-Gate, Liveliness, Craftsmanship. Fix every FAIL. Fix or waive every REFLEX. The human half, direction, assets, claims and the click-through, is listed as open attestation.
 
 The full skill is `skills/slopguard/SKILL.md`. The full guide is
 [GUIDE.md](GUIDE.md).
@@ -60,9 +54,9 @@ The full skill is `skills/slopguard/SKILL.md`. The full guide is
 
 | Command | What it does |
 | --- | --- |
-| `slopguard check <path> [--render] [--json]` | sloplint plus the Delivery Gate report |
-| `slopguard lint <path> [flags]` | sloplint directly |
-| `slopguard theme <args>` | theme.mjs directly: deal, draw, photos, scaffold, validate, log, index, list, check |
+| `slopguard check <path> [--render] [--json]` | The linter plus the Delivery Gate report |
+| `slopguard lint <path> [flags]` | The linter directly |
+| `slopguard theme <args>` | Theme tools directly: deal, draw, photos, scaffold, validate, log, index, list, check |
 | `slopguard deal [--prompt]` | Deal three themes |
 | `slopguard draw --material --job` | Draw the page anatomy for a job |
 | `slopguard dials [slug]` | Dial suggestions for one theme, or all fifty |
@@ -81,14 +75,11 @@ The full skill is `skills/slopguard/SKILL.md`. The full guide is
 | antislop-layoutmobile | Reflow across screen widths, breakpoints, grids, overflow, tap targets |
 | antislop-code | AI-slop comments: which to remove, which to keep |
 | antislop-pixel | Reference measurement into HTML and CSS, or a measured design.md |
-| hallmark | 50 themes, theme dealing, sloplint gates, redesign and audit |
+| hallmark | 50 themes, theme dealing, lint gates, redesign and audit |
 
 ## Themes
 
-Ten of the fifty. A theme is a material, not a plan: it never says what a
-page contains or in what order, so two prompts in one theme make two
-different pages. Each is one file of at most 8 KB in
-`skills/hallmark/references/themes/` with a picture beside it.
+Ten of the fifty. A theme is a material, not a plan: it never says what a page contains or in what order, so two prompts in one theme make two different pages. Each is one file of at most 8 KB in `skills/hallmark/references/themes/` with a picture beside it.
 
 <table>
   <tr>
@@ -121,25 +112,18 @@ different pages. Each is one file of at most 8 KB in
   </tr>
 </table>
 
-## What the mix adds
+## What slop guard adds
 
-Neither upstream does the whole job. [COMPARISON.md](COMPARISON.md) lists what
-each one lacks and what slop guard adds. The additions, all marked as such:
-
-- One CLI that runs sloplint and prints the Delivery Gate report.
-- A cross-map from hallmark gates to anti-slop rules: 83 mappings, in
-  `data/cross-map.json`, explained in `docs/cross-map.md`.
-- Dial suggestions for all 50 themes, in `data/theme-dials.json`, explained
-  in `docs/theme-dials.md`.
+- One CLI that runs the linter and prints the Delivery Gate report.
+- A cross-map from gates to rules: 83 mappings, in `data/cross-map.json`, explained in `docs/cross-map.md`.
+- Dial suggestions for all 50 themes, in `data/theme-dials.json`, explained in `docs/theme-dials.md`.
 - One install for nine skills, with a saved mode preference.
 - A before and after example, both checked by the smoke test, in `examples/`.
 
 ## Rules that bind this repo
 
-- No em dash or en dash in any file, comment, commit message or pull request
-  text. Use a comma or a period.
-- No invented rule or theme. Every R rule comes from anti-slop, every gate
-  and theme from hallmark. Additions are marked as slop guard work.
+- No em dash or en dash in any file, comment, commit message or pull request text. Use a comma or a period.
+- No invented rule or theme. Additions are marked as slop guard work.
 - No dependencies. The CLI uses the Node standard library only.
 
 ## License
