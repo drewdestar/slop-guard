@@ -26,13 +26,16 @@
 // skips it.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, dirname, join, sep } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCoreSkill } from "./sync-core-skill.mjs";
 import { buildIndex, START, END } from "./skill-index.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ROOT_POSIX = ROOT.split(sep).join("/");
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+// Split on /\r?\n/, not "\n": on a Windows checkout a trailing \r survives and
+// every ^...$ regex below silently stops matching.
+const lines = (p) => read(p).split(/\r?\n/);
 
 const AUTHORED = [
   "README.md",
@@ -71,10 +74,10 @@ function collectFiles(paths, out = []) {
     const stat = statSync(full);
     if (stat.isDirectory()) {
       for (const entry of readdirSync(full)) {
-        collectFiles([join(p, entry)], out);
+        collectFiles([`${p}/${entry}`], out);
       }
     } else {
-      out.push(full.split(sep).join("/"));
+      out.push(p);
     }
   }
   return out;
@@ -85,21 +88,20 @@ function collectFiles(paths, out = []) {
 // Delivery Gate line citing R-02, and in the Em Dashes section of the
 // copywriting skill do not fail. The character is named by its codepoint,
 // U+2014, never shown as a glyph.
-function dashExempt(file, index, lines) {
-  const rel = file.replace(ROOT_POSIX + "/", "");
-  if (rel === "skills/slopguard-core/SKILL.md") {
+function dashExempt(file, index, fileLines) {
+  if (file === "skills/slopguard-core/SKILL.md") {
     let section = "";
     for (let i = 0; i <= index; i += 1) {
-      const heading = lines[i].match(/^#{2,4}\s+(.*)$/);
+      const heading = fileLines[i].match(/^#{2,4}\s+(.*)$/);
       if (heading) section = heading[1];
     }
     if (/^R-02:/.test(section)) return true;
-    if (/^\s*- \[ \]/.test(lines[index]) && /\(R-02\)/.test(lines[index])) return true;
+    if (/^\s*- \[ \]/.test(fileLines[index]) && /\(R-02\)/.test(fileLines[index])) return true;
   }
-  if (rel === "skills/slopguard-copy/SKILL.md") {
+  if (file === "skills/slopguard-copy/SKILL.md") {
     let section = "";
     for (let i = 0; i <= index; i += 1) {
-      const heading = lines[i].match(/^#{2,4}\s+(.*)$/);
+      const heading = fileLines[i].match(/^#{2,4}\s+(.*)$/);
       if (heading) section = heading[1];
     }
     if (/^Em Dashes\b/.test(section)) return true;
@@ -112,12 +114,11 @@ const files = collectFiles(AUTHORED)
   .filter((f) => !f.endsWith("skills/slopguard-themes/scripts/photos.json"));
 let dashHits = [];
 for (const file of files) {
-  const text = readFileSync(file, "utf8");
-  const lines = text.split("\n");
-  lines.forEach((line, i) => {
+  const fileLines = lines(file);
+  fileLines.forEach((line, i) => {
     if (!line.includes("\u2014") && !line.includes("\u2013")) return;
-    if (dashExempt(file, i, lines)) return;
-    dashHits.push(`${file.replace(ROOT_POSIX + "/", "")}:${i + 1}`);
+    if (dashExempt(file, i, fileLines)) return;
+    dashHits.push(`${file}:${i + 1}`);
   });
 }
 check(`no em or en dash in ${files.length} authored files`, dashHits.length === 0, dashHits.join("; "));
@@ -266,7 +267,7 @@ function anchorsIn(text) {
 
 function existsExactly(target) {
   const full = join(ROOT, target);
-  const dir = join(full, "..");
+  const dir = dirname(full);
   if (!existsSync(dir)) return false;
   return readdirSync(dir).includes(basename(full));
 }
