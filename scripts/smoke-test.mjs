@@ -81,6 +81,11 @@ check("sloplint clean on guarded.html", guarded.status === 0 && guardedJson && g
 // 5. slopguard check on both examples
 const checkSlopped = run(process.execPath, [CLI, "check", join(ROOT, "examples", "slopped.html")]);
 check("slopguard check fails on slopped.html", checkSlopped.status === 1 && /Verdict: FAIL/.test(checkSlopped.stdout));
+if (checkSlopped.status !== 1 || !/Verdict: FAIL/.test(checkSlopped.stdout)) {
+  console.log(`  slopguard check on slopped.html: status ${checkSlopped.status}, error ${checkSlopped.error ? checkSlopped.error.message : "none"}`);
+  console.log(`  stdout tail: ${(checkSlopped.stdout || "").slice(-800)}`);
+  console.log(`  stderr tail: ${(checkSlopped.stderr || "").slice(-800)}`);
+}
 const checkGuarded = run(process.execPath, [CLI, "check", join(ROOT, "examples", "guarded.html")]);
 check("slopguard check passes on guarded.html", checkGuarded.status === 0 && /MECHANICAL PASS/.test(checkGuarded.stdout));
 const checkJson = run(process.execPath, [CLI, "check", join(ROOT, "examples", "guarded.html"), "--json"]);
