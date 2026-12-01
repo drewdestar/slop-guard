@@ -14,7 +14,7 @@ pictured: Narrative Workflow, Stage hero
 
 # Dusk
 
-Money software at the calm end of the day: a photograph of land at dusk behind the hero, the head dark on its palest part, the product beside it in smoked glass.
+Money software at the calm end of the day: a photo of land at dusk behind the hero, the head dark on its palest part, the product beside it in smoked glass.
 
 ## Tokens
 
@@ -22,7 +22,7 @@ Money software at the calm end of the day: a photograph of land at dusk behind t
 :root {
   --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
   --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
-  --color-rule: oklch(30% 0.016 266); --color-light: oklch(100% 0 0); --color-shade: oklch(10% 0.022 268);
+  --color-rule: oklch(30% 0.016 266); --color-light: oklch(100% 0.006 268); --color-shade: oklch(10% 0.022 268);
   --color-accent: oklch(77% 0.10 274); --color-accent-ink: oklch(19% 0.035 274); --color-accent-hi: oklch(84% 0.085 274);
   --color-accent-deep: oklch(44% 0.13 274); --color-accent-soft: oklch(91% 0.038 274); --color-focus: oklch(80% 0.10 274);
   --color-accent-2: oklch(83% 0.095 62); --color-dusk: oklch(70% 0.12 330);

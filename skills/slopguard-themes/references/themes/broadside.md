@@ -44,7 +44,7 @@ One dial, the colourway, named in the stamp (`broadside: bill`).
 
 ## Type
 
-- **Six Caps** Six Caps 400, uppercase at line-height 0.88 with `--tracking-display`, sets the h1, big figures and fitted lines. It is fitted, not stepped: each line is its own element that never wraps (`white-space: nowrap`, the 55b guard), its size set from its measured width in `cqi` so it fills its column exactly; lines stacked in one block differ in size, as type set by hand does.
+- **Six Caps** Six Caps 400, uppercase at line-height 1 with `--tracking-display`, sets the h1 and big figures. Fitted lines are each their own element that never wraps (`white-space: nowrap`, the 55b guard), their size set from their measured width in `cqi` so each fills its column exactly; lines stacked in one block differ in size, as type set by hand does.
 - **Bevan** Bevan 400 sets section heads, item titles, the wordmark and short lines of fact; uppercase, untracked, at line-height 1.
 - **Archivo Narrow** Archivo Narrow 400 and 600 at line-height 1.5 carries everything read; labels, table heads, captions and meta use its 500, one step smaller, in sentence case, untracked, in `--color-muted`. Figures are Six Caps, or Archivo Narrow tabular in a row.
 - Three families, no outlier: one case of wood type, the gothic for scale, and the slab for weight.
@@ -94,7 +94,7 @@ A sale bill read aloud: the date, the place, the lot and the hour, each said onc
 ```
 
 ```css
-h1, .display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 0.88; letter-spacing: var(--tracking-display); }
+h1, .display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 1; letter-spacing: var(--tracking-display); }
 .fit { display: block; white-space: nowrap; }
 h2, h3, .wordmark { font-family: var(--font-display-2); font-weight: 400; text-transform: uppercase; line-height: 1; letter-spacing: 0; }
 .rule-bar { border-top: var(--rule-bar) solid var(--color-ink); }

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framehouse, A 3D render and animation studio</title>
+<meta name="description" content="A 3D render and animation studio. from $3,500 a shot, quoted from the sketch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="container site__in">
+    <a class="wordmark" href="#top" aria-label="Framehouse, back to the top">Framehouse</a>
+    <nav class="site__nav" aria-label="Page">
+      <a class="site__link" href="#how">How it works</a>
+      <a class="site__link" href="#price">Pricing</a>
+      <a class="btn btn--primary btn--sm" href="#start">Send us your sketch</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero--stage" aria-labelledby="hero-head">
+    <div class="container"><div class="hero__text">
+        <p class="theme-name">Midnight theme</p>
+        <h1 id="hero-head">We build the shot. You keep the frame.</h1>
+        <p class="lead">Framehouse renders and animates product shots, title sequences and short films, from a first sketch to the final frame.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#start">Send us your sketch</a>
+          <a class="btn" href="#how">How it works</a>
+        </div>
+        <p class="hero__terms">from $3,500 a shot, quoted from the sketch.</p>
+      </div><figure class="hero__fig" data-slot="hero">
+          <img src="photos/photo-1478720568477-152d9b164e26-1920.jpg" width="1920" height="1280" alt="film projector light" fetchpriority="high">
+          <figcaption>film projector light</figcaption>
+        </figure></div>
+  </section>
+  <section class="section" id="how" aria-labelledby="how-head">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <h2 id="how-head">How it works</h2>
+        <p class="lead">Three steps, in order, from first visit to finished.</p>
+      </div>
+      <div class="steps">
+        <article class="step" data-reveal data-step="1">
+          <span class="step__no">Step 1</span>
+          <h3>The sketch</h3>
+          <p>A storyboard, a reference frame, or a sentence. We turn it into a shot list you can approve.</p>
+        </article>
+        <article class="step" data-reveal data-step="2">
+          <span class="step__no">Step 2</span>
+          <h3>The build</h3>
+          <p>Models, light and motion built in the open, with a frame to review every week.</p>
+        </article>
+        <article class="step" data-reveal data-step="3">
+          <span class="step__no">Step 3</span>
+          <h3>The final frame</h3>
+          <p>Rendered at full quality, graded, and delivered with the stills for your launch.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section band" aria-labelledby="look-head">
+    <div class="container band__grid">
+      <div data-reveal>
+        <h2 id="look-head">A closer look</h2>
+        <p class="lead">A 3D render and animation studio: Framehouse renders and animates product shots, title sequences and short films, from a first sketch to the final frame.</p>
+      </div>
+      <figure class="band__fig" data-slot="look" data-reveal>
+        <img src="photos/photo-1519681393784-d120267933ba-1920.jpg" width="1920" height="1280" alt="mountains under a starry sky" loading="lazy">
+        <figcaption>mountains under a starry sky</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section" id="price" aria-labelledby="price-head">
+    <div class="container offer__grid">
+      <div data-reveal>
+        <h2 id="price-head">What does it cost?</h2>
+        <p class="price"><span class="price__fig">from $3,500</span><span class="price__unit">a shot, quoted from the sketch</span></p>
+        <ul class="inc" role="list" aria-label="What the price includes">
+          <li>Shot list you approve</li>
+          <li>Weekly frame reviews</li>
+          <li>Full quality render</li>
+          <li>Stills included</li>
+        </ul>
+      </div>
+      <div class="offer__card" id="start" data-reveal>
+        <h3>Start with Framehouse</h3>
+        <p>Framehouse renders and animates product shots, title sequences and short films, from a first sketch to the final frame.</p>
+        <a class="btn btn--primary" href="#start">Send us your sketch</a>
+        <p class="hero__terms">from $3,500 a shot, quoted from the sketch.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="close">
+  <div class="container">
+    <p class="close__line">We build the shot. You keep the frame.</p>
+    <div class="close__row">
+      <a class="wordmark" href="#top" aria-label="Framehouse, back to the top">Framehouse</a>
+      <nav class="close__links" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#price">Pricing</a>
+      </nav>
+      <p class="close__legal">Copyright 2026 Framehouse. A 3D render and animation studio.</p>
+    </div>
+    <p class="close__credit">Photographs: Unsplash. See photos/CREDITS.md for the subjects.</p>
+  </div>
+</footer>
+<script src="scene.js" defer></script>
+</body>
+</html>

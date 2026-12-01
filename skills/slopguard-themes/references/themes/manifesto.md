@@ -87,7 +87,6 @@ body { color: var(--color-ink-2); }
 h1, h2, h3 { font-weight: 400; text-transform: uppercase; line-height: 1.02; color: var(--color-ink); }
 .display { line-height: var(--lh-tight); container-type: inline-size; }
 .display > span { display: block; white-space: nowrap; }
-.display .hot { color: var(--color-accent-text); }
 .bar { border-bottom: var(--rule-bar) solid var(--color-ink); }
 .btn { border: var(--rule-hair) solid transparent; background: none; border-radius: 0; padding: var(--space-sm) var(--space-lg); font-weight: 600; }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
