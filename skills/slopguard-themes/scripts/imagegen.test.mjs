@@ -5,7 +5,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -147,7 +147,12 @@ for (const explicit of [false, true]) {
       const report = JSON.parse(result.stdout);
       assert.equal(report.cached, true);
       assert.equal(report.provider, "pollinations");
-      assert.deepEqual(report.paths, paths);
+      // Compare resolved paths: on macOS tmpdir() is /var/folders/... while
+      // the CLI reports the real path /private/var/folders/..., and both
+      // name the same files. The arrow wrapper matters: Array.map passes
+      // (value, index, array) and realpathSync would read the index as
+      // its options argument.
+      assert.deepEqual(report.paths.map((p) => realpathSync(p)), paths.map((p) => realpathSync(p)));
       for (const path of paths) assert.deepEqual(readFileSync(path), png);
     } finally {
       cleanup(dir);
