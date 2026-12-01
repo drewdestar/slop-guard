@@ -26,12 +26,13 @@
 // skips it.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCoreSkill } from "./sync-core-skill.mjs";
 import { buildIndex, START, END } from "./skill-index.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT_POSIX = ROOT.split(sep).join("/");
 
 const AUTHORED = [
   "README.md",
@@ -73,7 +74,7 @@ function collectFiles(paths, out = []) {
         collectFiles([join(p, entry)], out);
       }
     } else {
-      out.push(full);
+      out.push(full.split(sep).join("/"));
     }
   }
   return out;
@@ -85,7 +86,7 @@ function collectFiles(paths, out = []) {
 // copywriting skill do not fail. The character is named by its codepoint,
 // U+2014, never shown as a glyph.
 function dashExempt(file, index, lines) {
-  const rel = file.replace(ROOT + "/", "");
+  const rel = file.replace(ROOT_POSIX + "/", "");
   if (rel === "skills/slopguard-core/SKILL.md") {
     let section = "";
     for (let i = 0; i <= index; i += 1) {
@@ -116,7 +117,7 @@ for (const file of files) {
   lines.forEach((line, i) => {
     if (!line.includes("\u2014") && !line.includes("\u2013")) return;
     if (dashExempt(file, i, lines)) return;
-    dashHits.push(`${file.replace(ROOT + "/", "")}:${i + 1}`);
+    dashHits.push(`${file.replace(ROOT_POSIX + "/", "")}:${i + 1}`);
   });
 }
 check(`no em or en dash in ${files.length} authored files`, dashHits.length === 0, dashHits.join("; "));
@@ -267,7 +268,7 @@ function existsExactly(target) {
   const full = join(ROOT, target);
   const dir = join(full, "..");
   if (!existsSync(dir)) return false;
-  return readdirSync(dir).includes(full.split("/").pop());
+  return readdirSync(dir).includes(basename(full));
 }
 
 const DOCS = ["README.md", "GUIDE.md", "COMPARISON.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "ROADMAP.md"];

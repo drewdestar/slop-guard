@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 
 const OK = (obj = {}) => { process.stdout.write(JSON.stringify(obj)); process.exit(0); };
 
@@ -39,7 +39,7 @@ function main() {
   try { report = JSON.parse(out); } catch { return OK(); }
   const fails = (report?.findings ?? []).filter((f) => f.grade === "FAIL");
   if (fails.length === 0) return OK();
-  const name = filePath.split("/").pop();
+  const name = basename(filePath);
   const lines = fails.slice(0, 10).map((f) => `- gate ${f.gate} (line ${f.line}): ${f.evidence} -> ${f.fix}`);
   const more = fails.length > 10 ? `\n  (+${fails.length - 10} more)` : "";
   const ctx = `Slop guard Floor check on ${name}: ${fails.length} FAIL${fails.length === 1 ? "" : "s"}.\n${lines.join("\n")}${more}\nFix these now; the Reflex and Finish tiers run at Step 7.`;
