@@ -1,0 +1,13 @@
+interface:
+  display_name: Slop guard
+  short_description: Design skill. Pages that look made, not generated.
+  default_prompts:
+    - "$slopguard-themes a landing page for <product>"
+    - "$slopguard-themes a pricing page for <product>, custom"
+    - "$slopguard-themes a signup form component"
+    - "$slopguard-themes redesign <path to a page or an app>"
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies: []
