@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The booking page before its redesign</title>
+<meta name="description" content="The booking page as it stands before the redesign; the after version leaves out one of each thing recorded here.">
+<style>
+body { font-family: sans-serif; }
+</style>
+</head>
+<body>
+<nav id="site-nav"><a href="#rates">Tariffs</a> <a href="rooms.html">Cabins</a> <a href="mailto:desk@example.com">Write to the desk</a> <button id="nav-toggle" type="button">Menu</button></nav>
+<h1>Cabins above the quay</h1>
+<h2 id="rates">Tariffs</h2>
+<p>From $95 a night. Supper served until 21:00.</p>
+<form action="https://example.com/api/book" method="post">
+  <input name="email" type="email">
+  <input name="nights" type="number">
+  <button type="submit" onclick="track('book')" data-testid="book-button">Reserve</button>
+</form>
+<script>
+document.getElementById('nav-toggle').addEventListener('click', function () { document.querySelector('#site-nav').classList.toggle('is-open'); });
+</script>
+</body>
+</html>

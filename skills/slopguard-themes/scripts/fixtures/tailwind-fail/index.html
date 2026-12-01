@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Quay office page, written to trip the utility class gates. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quay office, tide notes</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- body hides horizontal overflow -->
+<body class="overflow-x-hidden bg-zinc-950 text-zinc-100">
+
+  <!-- glass nav -->
+  <nav class="sticky top-0 bg-white/10 backdrop-blur-md px-6 py-4">
+    <a href="/" class="font-semibold">Quaylog</a>
+    <!-- tracked caps nav link -->
+    <a href="/manual" class="text-sm uppercase tracking-wider">Manual</a>
+  </nav>
+
+  <!-- the first section is the hero, sized in vh -->
+  <section class="relative min-h-screen px-6 py-24">
+    <!-- blurred orb -->
+    <div aria-hidden="true" class="absolute right-1/4 top-0 h-80 w-80 rounded-full bg-pink-500 blur-3xl"></div>
+    <!-- accent eyebrow before the h1 -->
+    <p class="text-sm font-semibold text-emerald-600">No more waiting</p>
+    <h1 class="text-6xl font-bold">
+      <!-- gradient text in another hue -->
+      <span class="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">Harbour notes</span> for the night watch
+    </h1>
+    <!-- mono as costume on a meta line -->
+    <p class="font-mono text-xs text-zinc-400">Checked daily by the harbour office</p>
+    <!-- transition-all -->
+    <a href="/ledger" class="rounded-lg bg-teal-600 px-4 py-2 transition-all">Open the ledger</a>
+    <!-- coloured zero-offset glow -->
+    <button type="button" class="rounded-lg px-4 py-2 shadow-[0_0_40px_var(--color-glow)]">See it live</button>
+    <!-- bounce -->
+    <div aria-hidden="true" class="mt-12 h-5 w-5 animate-bounce rounded-full border"></div>
+  </section>
+
+  <!-- purple-to-blue band -->
+  <div aria-hidden="true" class="h-2 bg-gradient-to-r from-violet-500 to-sky-500"></div>
+
+  <section class="px-6 py-24">
+    <h2 class="text-3xl font-semibold">What the office keeps</h2>
+    <!-- three icon tiles above h3s; hover scale on three elements -->
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      <div class="rounded-xl p-6 hover:scale-105">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5"><path d="M4 20h16"/></svg></div>
+        <h3 class="mt-4 font-semibold">Soundings</h3>
+        <p class="mt-2 text-zinc-400">Every depth reading lands on the same chart.</p>
+      </div>
+      <div class="rounded-xl p-6 hover:scale-105">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5"><path d="M12 20V4"/></svg></div>
+        <h3 class="mt-4 font-semibold">Watch rosters</h3>
+        <p class="mt-2 text-zinc-400">One roster per watch, signed by whoever kept it.</p>
+      </div>
+      <div class="rounded-xl p-6 hover:scale-105">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5"><path d="M4 20l16-16"/></svg></div>
+        <h3 class="mt-4 font-semibold">Weather wires</h3>
+        <p class="mt-2 text-zinc-400">Forecasts pinned to the hour you leave the quay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 py-24">
+    <!-- the image itself scales on hover -->
+    <img src="quay.jpg" alt="The quay at first light" class="rounded-2xl hover:scale-110">
+    <!-- literal colour and family in classes -->
+    <p class="mt-6 bg-[#101018] font-['Futura'] p-4">Notes stay on the quay until you carry them aboard.</p>
+  </section>
+
+</body>
+</html>
