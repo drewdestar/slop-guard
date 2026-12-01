@@ -94,7 +94,11 @@ if (command === "check") {
   } else {
     console.log(printReport(report));
   }
-  process.exit(report.pass ? 0 : 1);
+  // Do not call process.exit() here: stdout to a pipe is async, and
+  // exiting at once cuts the report off before it drains (seen on macOS,
+  // where the pipe buffer is smaller than on Linux). Setting exitCode
+  // lets Node flush stdout, then exit with the right code.
+  process.exitCode = report.pass ? 0 : 1;
 }
 
 if (command === "lint") {
@@ -114,7 +118,8 @@ if (command === "deal" || command === "draw") {
 if (command === "dials") {
   const result = printDials(rest[0] || null);
   console.log(result.text);
-  process.exit(result.ok ? 0 : 2);
+  // Same as check: let stdout drain before exiting.
+  process.exitCode = result.ok ? 0 : 2;
 }
 
 if (command === "init") {
@@ -188,4 +193,6 @@ if (command === "init") {
   process.exit(0);
 }
 
-fail(`unknown command: ${command}. Run slopguard --help.`);
+// Only reached when no command matched: every command block above
+// either exits or sets process.exitCode and falls through.
+if (process.exitCode === undefined) fail(`unknown command: ${command}. Run slopguard --help.`);
