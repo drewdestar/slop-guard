@@ -979,7 +979,8 @@
     "reading",
     "shop",
     "stall",
-    "used"
+    "used",
+    "auction"
    ],
    "cat": "object",
    "tone": "mid",

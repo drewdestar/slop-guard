@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Slop guard guide
+    url: https://github.com/drewdestar/slop-guard/blob/main/GUIDE.md
+    about: Read the install steps and how the gate works.

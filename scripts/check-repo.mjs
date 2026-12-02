@@ -1,6 +1,7 @@
 // Repo self-check for slop guard. Run with: npm run check
 // Checks, in order:
-//   1. no em dash or en dash in slop guard authored files
+//   1. no em dash or en dash in slop guard authored files, including
+//      site/, eval/ and .claude-plugin/
 //   2. LICENSE carries the single slop guard copyright notice
 //   3. data/*.json parse as JSON
 //   4. version agrees in package.json, skills/slopguard/SKILL.md,
@@ -18,6 +19,7 @@
 //  12. every doc link resolves, including same-file anchors
 //  13. the skills catalogue in GUIDE.md is current (see skill-index.mjs)
 //  14. both contrast implementations use the same formula
+//  15. every local asset a site page references exists on disk
 //
 // Shipped copies under skills/slopguard-*/, skills/slopguard-themes/, rules.md
 // and rules/ are NOT exempt here: they carry their own checks too, and this
@@ -54,7 +56,10 @@ const AUTHORED = [
   "cli",
   "scripts",
   "examples",
+  "site",
+  "eval",
   ".github",
+  ".claude-plugin",
 ];
 
 const SKILL_DIRS = readdirSync(join(ROOT, "skills"), { withFileTypes: true })
@@ -110,7 +115,7 @@ function dashExempt(file, index, fileLines) {
 }
 
 const files = collectFiles(AUTHORED)
-  .filter((f) => !/\.(jpg|jpeg|png|webp|svg)$/.test(f))
+  .filter((f) => !/\.(jpg|jpeg|png|webp|svg|ico)$/.test(f))
   .filter((f) => !f.endsWith("skills/slopguard-themes/scripts/photos.json"));
 let dashHits = [];
 for (const file of files) {
@@ -333,6 +338,27 @@ if (contrastCheck.includes("[0-9A-Fa-f]{6}") !== contrastMcp.includes("[0-9A-Fa-
   twinProblems.push("the hex check appears in only one of contrast-check.py and contrast-mcp.py");
 }
 check("both contrast implementations use the same formula", twinProblems.length === 0, twinProblems.join("; "));
+
+// 15. every local asset a site page references exists on disk. External
+// references (http, protocol relative, mailto, data, pure anchors) are
+// skipped; everything else must resolve to a file under the site tree.
+// This is the check that would have caught the two missing WebP files.
+const assetProblems = [];
+const siteFiles = collectFiles(["site"]).filter((f) => /\.(html|css)$/.test(f));
+for (const file of siteFiles) {
+  const text = read(file);
+  const refs = new Set();
+  for (const m of text.matchAll(/\b(?:src|href)\s*=\s*"([^"]+)"/g)) refs.add(m[1]);
+  for (const m of text.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) refs.add(m[1]);
+  for (const ref of refs) {
+    if (!ref || /^(https?:|mailto:|data:|#|%23|\/\/)/.test(ref)) continue;
+    const [target] = ref.split("#");
+    if (!target) continue;
+    const full = join(ROOT, dirname(file), target);
+    if (!existsSync(full)) assetProblems.push(`${file} references ${target}, which does not exist`);
+  }
+}
+check("every local asset a site page references exists", assetProblems.length === 0, assetProblems.join("; "));
 
 console.log("");
 if (failures > 0) {

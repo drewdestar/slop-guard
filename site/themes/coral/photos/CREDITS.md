@@ -2,6 +2,6 @@
 
 Photographs from Unsplash, used under the Unsplash License.
 
-- photo-1611974789855-9c2a0a7236a3-1920.jpg, stock chart on a screen, Unsplash
-- photo-1563013544-824ae1b704d3-1920.jpg, hands holding a credit card over a laptop, Unsplash
-- photo-1519389950473-47ba0277781c-1920.jpg, team working on laptops, Unsplash
+- reserve-fPuLkQNXRUKI6HQ2cMPf_IMG_4761.jpg-1920.jpg, floating market boats, Unsplash
+- photo-1554224155-6726b3ff858f-1920.jpg, calculator and tax papers, Unsplash
+- photo-1434030216411-0b793f4b4173-1920.jpg, writing notes in a notebook, Unsplash

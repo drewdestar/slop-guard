@@ -109,6 +109,12 @@
   .hero { min-height: 0; }
 }
 
+/* Furrow: the field map still, only when scripting is off. With JS on the
+   hero shows its photographs; with JS off the hero ground is the aerial
+   photograph of the field rows in map-still.webp, the same photograph as
+   the third photo in photos/. */
+html:not(.js) .hero { background: var(--color-paper) url("map-still.webp") 72% 50% / cover no-repeat; }
+
 /* theme hints */
 h1, h2, h3 { font-weight: var(--display-weight); line-height: 1; }
 .btn { min-height: 48px; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); padding: 0 var(--space-lg); font-weight: 500; background: var(--color-paper-2); color: var(--color-ink); box-shadow: inset 0 1px 0 var(--color-sheet), 0 1px 1px var(--color-rule); }

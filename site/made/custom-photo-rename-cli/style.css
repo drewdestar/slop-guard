@@ -1,3 +1,5 @@
+/* Slop guard · shape: Split · genre: modern-minimal · theme: Console · dials ENERGY 1 / RHYTHM 1 / MOTION 1 · posture: restrained
+ * hero: Split · nav: wordmark and links · footer: wordmark, links and legal · check: clean */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -11,6 +13,7 @@
 .nav__links a:hover { text-decoration-color: var(--color-accent-2, var(--color-accent)); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: var(--radius-card, 8px); font: 500 var(--text-md)/1 var(--font-display); white-space: nowrap; text-decoration: none; cursor: pointer; background: transparent; color: var(--color-ink); transition: transform var(--dur-short) var(--ease-out), background var(--dur-short) var(--ease-out); }
 .btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); transition-duration: var(--dur-micro); }
 .btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink, var(--color-paper)); }
 .btn--primary:hover { background: var(--color-accent-2, var(--color-accent)); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
