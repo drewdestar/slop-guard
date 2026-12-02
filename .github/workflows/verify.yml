@@ -1,0 +1,27 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Repo guardrails
+        run: npm run check
+      - name: References, gates, fixtures, versions and links agree
+        run: node skills/slopguard-themes/scripts/refcheck.mjs
+      - name: Every theme validates
+        run: node skills/slopguard-themes/scripts/theme.mjs validate skills/slopguard-themes/references/themes/*.md
+      - name: The theme index is current
+        run: |
+          node skills/slopguard-themes/scripts/theme.mjs index
+          git diff --exit-code -- skills/slopguard-themes/references/themes/index.json
+      - name: Every test file passes
+        run: npm test
